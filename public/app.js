@@ -1,4 +1,5 @@
-// Resume site behaviour: scroll reveal and the recruiter chat panel.
+// Resume site behaviour: header and navigation, scroll reveal, and the
+// recruiter chat panel.
 // Progressive enhancement only: every section is readable without this file.
 //
 // Security notes:
@@ -13,6 +14,82 @@ const root = document.documentElement;
 root.classList.add("js");
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+/* ---------- Header, navigation and back-to-top ---------- */
+
+function setupNav() {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  const toggle = document.getElementById("nav-toggle");
+  const links = [...header.querySelectorAll('.nav-list a[href^="#"]')];
+  const toTop = document.querySelector(".to-top");
+
+  // Menu dropdown (phones and tablets; CSS shows the button below 900px).
+  function setMenu(open) {
+    header.classList.toggle("menu-open", open);
+    toggle?.setAttribute("aria-expanded", String(open));
+  }
+
+  if (toggle) {
+    toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+    for (const link of links) link.addEventListener("click", () => setMenu(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !e.isComposing && header.classList.contains("menu-open")) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    // A click or tap anywhere outside the header closes the menu.
+    document.addEventListener("click", (e) => {
+      if (header.classList.contains("menu-open") && !header.contains(e.target)) setMenu(false);
+    });
+    window.matchMedia("(max-width: 899.98px)").addEventListener("change", () => setMenu(false));
+  }
+
+  // Highlight the nav link for the section in the middle of the screen.
+  function clearCurrent() {
+    for (const link of links) link.removeAttribute("aria-current");
+  }
+
+  if ("IntersectionObserver" in window) {
+    const linkFor = new Map(links.map((link) => [link.hash.slice(1), link]));
+    const spy = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          clearCurrent();
+          linkFor.get(entry.target.id)?.setAttribute("aria-current", "location");
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px", threshold: 0 },
+    );
+    for (const id of linkFor.keys()) {
+      const section = document.getElementById(id);
+      if (section) spy.observe(section);
+    }
+  }
+
+  // Scroll-linked state, batched to one update per frame.
+  let queued = false;
+  function onScroll() {
+    queued = false;
+    const y = window.scrollY;
+    header.classList.toggle("is-scrolled", y > 8);
+    toTop?.classList.toggle("is-visible", y > 600);
+    if (y < 120) clearCurrent(); // back at the hero: no section is current
+  }
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(onScroll);
+      }
+    },
+    { passive: true },
+  );
+  onScroll();
+}
 
 /* ---------- Scroll reveal ---------- */
 
@@ -404,5 +481,6 @@ function setupChat() {
   }
 }
 
+setupNav();
 setupReveal();
 setupChat();

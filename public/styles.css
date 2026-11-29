@@ -283,14 +283,31 @@ html:not(.js) .js-only {
   outline-offset: -7px;
 }
 
-/* ---------- Header band and nav ---------- */
+/* ---------- Header and nav (V2: frosted cream, not an army band) ----------
+   A translucent cream bar with a blur, so the page shows faintly through it
+   as you scroll. Text stays dark: worst case (army content under 15% of the
+   tint) is still about 10:1 for ink and 5.8:1 for muted text. Browsers
+   without backdrop-filter get an opaque cream bar instead. */
 .site-header {
-  --focus-ring: var(--focus-ring-on-accent);
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--header-bg);
-  border-bottom: 1px solid var(--accent-hover);
+  background: rgb(251 248 239 / 0.82);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid var(--border-hairline);
+  transition: box-shadow var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header {
+    background: var(--surface);
+  }
+}
+
+/* Once the page has scrolled, the bar lifts off the content (set by app.js). */
+.site-header.is-scrolled {
+  background: rgb(251 248 239 / 0.9);
   box-shadow: var(--shadow-header);
 }
 
@@ -303,30 +320,14 @@ html:not(.js) .js-only {
   padding-block: 0.25rem;
 }
 
-/* Phones: the nav wraps to two or three rows, so a pinned header would eat
-   the screen. Let it scroll away with the page below 768px. */
-@media (max-width: 767.98px) {
-  .site-header {
-    position: static;
-  }
-
-  html {
-    scroll-padding-top: 1rem;
-  }
+html {
+  scroll-padding-top: calc(var(--header-h) + 1.5rem);
 }
 
-/* Where the sticky header wraps to two or three rows (tablet portrait, and
-   desktop with the chat open), leave room so jumped-to sections and focused
-   elements aren't hidden under it. */
-@media (min-width: 768px) and (max-width: 899.98px) {
-  html {
-    scroll-padding-top: 10rem;
-  }
-}
-
+/* With the chat panel open on desktop, the nav has less room and may wrap. */
 @media (min-width: 1024px) {
   html.chat-open {
-    scroll-padding-top: 10rem;
+    scroll-padding-top: 8rem;
   }
 }
 
@@ -334,9 +335,10 @@ html:not(.js) .js-only {
   flex: none;
   display: inline-flex;
   align-items: center;
+  gap: 0.5rem;
   min-height: 44px;
   padding-inline: 0.25rem;
-  color: var(--on-accent);
+  color: var(--heading-accent);
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 700;
@@ -345,8 +347,22 @@ html:not(.js) .js-only {
   text-decoration: none;
 }
 
+/* A small army square as a brand mark (decorative). */
+.brand::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: transform 300ms var(--ease);
+}
+
 .brand:hover {
-  color: var(--on-accent);
+  color: var(--link-hover);
+}
+
+.brand:hover::before {
+  transform: rotate(45deg);
 }
 
 .site-nav {
@@ -354,8 +370,8 @@ html:not(.js) .js-only {
   min-width: 0;
 }
 
-/* All section links are always visible: the row wraps instead of scrolling,
-   so there's never a scroll bar. */
+/* Without JS, all links wrap in rows (never a scroll bar). With JS, phones and
+   tablets get a menu button and a dropdown instead (see below). */
 .nav-list {
   display: flex;
   flex-wrap: wrap;
@@ -365,14 +381,17 @@ html:not(.js) .js-only {
   list-style: none;
 }
 
-/* Cream on army (7.7:1), and on the darker hover fill (10.1:1). */
+/* Muted ink on cream (7.3:1); army on hover and for the current section
+   (7.7:1). An army underline grows from the left on hover and stays under
+   the section you're reading. */
 .nav-list a {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   padding: 0 0.6rem;
-  border-radius: var(--radius-pill);
-  color: var(--on-accent);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
   font-family: var(--font-display);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -380,21 +399,42 @@ html:not(.js) .js-only {
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color var(--dur-fast) ease;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.nav-list a::after {
+  content: "";
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.5rem;
+  left: 0.6rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--ease);
 }
 
 .nav-list a:hover {
-  color: var(--on-accent);
-  background: var(--accent-hover);
+  color: var(--heading-accent);
+  background: rgb(75 83 32 / 0.07);
 }
 
-/* Inset ring keeps it on the army band. */
+.nav-list a[aria-current] {
+  color: var(--heading-accent);
+}
+
+.nav-list a:hover::after,
+.nav-list a[aria-current]::after {
+  transform: scaleX(1);
+}
+
 .nav-list a:focus-visible {
   outline-offset: -3px;
-  border-radius: var(--radius-pill);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 900px) {
   .site-nav {
     flex: 0 1 auto;
     margin-left: auto;
@@ -402,6 +442,110 @@ html:not(.js) .js-only {
 
   .nav-list {
     justify-content: flex-end;
+  }
+}
+
+/* Menu button: phones and tablets with JS only. */
+.nav-toggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid var(--border-ui);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.nav-toggle:hover {
+  background: rgb(75 83 32 / 0.07);
+  border-color: var(--accent);
+}
+
+.nav-toggle:active {
+  transform: scale(0.95);
+}
+
+.nav-toggle .icon {
+  grid-area: 1 / 1;
+  transition: opacity 180ms ease, transform 220ms var(--ease);
+}
+
+.nav-toggle .icon-close,
+.nav-toggle[aria-expanded="true"] .icon-open {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+.nav-toggle[aria-expanded="true"] .icon-close {
+  opacity: 1;
+  transform: none;
+}
+
+/* Below 900px the links live in a dropdown under the bar. It fades and slides
+   in (240ms) and leaves faster (160ms). visibility keeps hidden links out of
+   the tab order. */
+@media (max-width: 899.98px) {
+  .js .nav-toggle {
+    display: inline-grid;
+  }
+
+  .js .site-nav {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+  }
+
+  .js .nav-list {
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 0.5rem max(1rem, calc((100% - 1100px) / 2)) 1rem;
+    border-bottom: 1px solid var(--border-hairline);
+    background: rgb(251 248 239 / 0.96);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.5rem);
+    transition: opacity 160ms ease, transform 160ms ease, visibility 0s linear 160ms;
+  }
+
+  .js .site-header.menu-open .nav-list {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: opacity 240ms var(--ease), transform 240ms var(--ease), visibility 0s;
+  }
+
+  .js .nav-list a {
+    width: 100%;
+    font-size: 1.0625rem;
+  }
+
+  .js .nav-list a::after {
+    right: auto;
+    bottom: 50%;
+    left: 0;
+    width: 3px;
+    height: 1.25rem;
+    transform: translateY(50%) scaleY(0);
+    transform-origin: center;
+  }
+
+  .js .nav-list a:hover::after,
+  .js .nav-list a[aria-current]::after {
+    transform: translateY(50%) scaleY(1);
+  }
+
+  /* Without JS the wrapped links can make a tall bar: don't pin it. */
+  html:not(.js) .site-header {
+    position: static;
   }
 }
 
@@ -428,11 +572,22 @@ html:not(.js) .js-only {
     background-color var(--dur-fast) ease,
     border-color var(--dur-fast) ease,
     color var(--dur-fast) ease,
-    transform var(--dur-fast) ease;
+    box-shadow var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease);
 }
 
+/* Press feedback: a quick, subtle squeeze on click or tap. */
 .btn:active {
-  transform: translateY(1px);
+  transform: scale(0.97);
+  transition-duration: 80ms;
+}
+
+.btn .icon {
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.btn:hover .icon {
+  transform: translateX(2px);
 }
 
 /* Army fill with cream text; the army fill itself is the 7.2:1 boundary
@@ -447,7 +602,8 @@ html:not(.js) .js-only {
   background: var(--button-bg-hover);
   border-color: var(--button-bg-hover);
   color: var(--button-text);
-  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgb(75 83 32 / 0.28);
+  transform: translateY(-2px);
 }
 
 /* Outline button: army text and edge on the cream card. */
@@ -671,13 +827,21 @@ html:not(.js) .hero-actions {
   border-top-color: var(--highlight);
   color: inherit;
   text-decoration: none;
-  transition: border-color var(--dur-fast) ease;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, transform var(--dur-fast) var(--ease);
 }
 
+/* The Credly stat is the one clickable stat, so only it lifts on hover. */
 .stat-link:hover {
   border-color: var(--accent);
   border-top-color: var(--highlight);
   color: inherit;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.stat-link:active {
+  transform: scale(0.98);
+  transition-duration: 80ms;
 }
 
 .stat-link:focus-visible {
@@ -909,13 +1073,45 @@ html:not(.js) .hero-actions {
   border-radius: var(--radius-pill);
 }
 
+.more summary:active {
+  transform: scale(0.97);
+}
+
 .more summary .icon {
   color: var(--accent);
-  transition: transform var(--dur-fast) ease;
+  transition: transform 280ms var(--ease);
 }
 
 .more[open] summary .icon {
   transform: rotate(180deg);
+}
+
+/* Smooth open/close for the "more highlights" dropdown, where the browser
+   supports animating <details>; elsewhere it simply opens. Closing is a
+   little faster than opening. */
+@supports selector(::details-content) {
+  .more {
+    interpolate-size: allow-keywords;
+  }
+
+  .more::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      block-size 200ms ease,
+      opacity 160ms ease,
+      content-visibility 200ms allow-discrete;
+  }
+
+  .more[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+    transition:
+      block-size 300ms var(--ease),
+      opacity 260ms ease 40ms,
+      content-visibility 300ms allow-discrete;
+  }
 }
 
 /* ---------- Tiles (interests, achievements, skills) ---------- */
@@ -1197,7 +1393,69 @@ h4.tile-title {
   }
 }
 
+.chat-fab:active {
+  transform: scale(0.96);
+  transition-duration: 80ms;
+}
+
 html.chat-open .chat-fab {
+  display: none;
+}
+
+/* ---------- Back to top ---------- */
+/* A frosted round button above the chat button. It appears once you've
+   scrolled down (app.js adds .is-visible) and fades out near the top. */
+.to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 5.5rem;
+  z-index: 29;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-ui);
+  border-radius: 50%;
+  background: rgb(251 248 239 / 0.85);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--heading-accent);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.75rem);
+  transition: opacity 160ms ease, transform 160ms ease, visibility 0s linear 160ms, background-color var(--dur-fast) ease;
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 240ms var(--ease), transform 240ms var(--ease), visibility 0s, background-color var(--dur-fast) ease;
+}
+
+.to-top:hover {
+  color: var(--heading-accent);
+  background: var(--surface);
+}
+
+.to-top:hover .icon {
+  transform: translateY(-2px);
+}
+
+.to-top .icon {
+  transition: transform var(--dur-fast) var(--ease);
+}
+
+.to-top:active {
+  transform: scale(0.94);
+}
+
+.to-top:focus-visible {
+  border-radius: 50%;
+}
+
+html.chat-open .to-top {
   display: none;
 }
 
@@ -1211,6 +1469,43 @@ html.chat-open .chat-fab {
   flex-direction: column;
   background: var(--surface);
   color: var(--text);
+}
+
+/* Entrance: the sheet rises on phones; the side panel slides in from the
+   right on larger screens (@starting-style animates the first frame after
+   it's shown). Browsers without support just show it. */
+@media (prefers-reduced-motion: no-preference) {
+  .chat-panel {
+    transition: opacity 260ms var(--ease), transform 300ms var(--ease);
+  }
+
+  @starting-style {
+    .chat-panel {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+
+  /* New messages fade up into place. */
+  .msg {
+    animation: msg-in 240ms var(--ease) both;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+  @starting-style {
+    .chat-panel {
+      opacity: 0;
+      transform: translateX(2rem);
+    }
+  }
+}
+
+@keyframes msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
 }
 
 @media (max-width: 767.98px) {
@@ -1317,10 +1612,15 @@ html.chat-open .chat-fab {
   font-size: 0.9375rem;
   line-height: 1.4;
   text-align: left;
-  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) var(--ease);
+}
+
+.starter:not(:disabled):active {
+  transform: scale(0.98);
 }
 
 .starter:hover {
+  transform: translateX(3px);
   background: var(--hover-tint);
   border-color: var(--accent);
 }
@@ -1482,7 +1782,18 @@ html.chat-open .chat-fab {
 
   .btn:hover,
   .btn:active,
-  .chat-fab:hover {
+  .btn:hover .icon,
+  .chat-fab:hover,
+  .chat-fab:active,
+  .stat-link:hover,
+  .stat-link:active,
+  .starter:hover,
+  .starter:not(:disabled):active,
+  .more summary:active,
+  .nav-toggle:active,
+  .to-top:hover .icon,
+  .to-top:active,
+  .brand:hover::before {
     transform: none;
   }
 
@@ -1713,6 +2024,8 @@ html.chat-open .chat-fab {
 
     .more::details-content {
       content-visibility: visible;
+      block-size: auto;
+      opacity: 1;
     }
   }
 

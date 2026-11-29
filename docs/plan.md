@@ -25,6 +25,14 @@ Delivered in three phases. Each phase ends at an operator checkpoint.
 - **Palette A (current, 2026-11-26):** page `#F5F0E1` (cream), cards `#FBF8EF`, text `#2A2B1F` (olive-black), muted text `#55533F`, army `#4B5320` (header band, buttons, headings, links; cream/white text on army), darker army `#3A4119` (hover), sage `#8A9A5B` and khaki `#C8BC92` for decoration only (they're too light for text on cream), brass `#7A5C14` (small text highlights such as stat numbers). Neutral cream surfaces, so the green never sits on green. Sans-serif type and no orange or terracotta, to stay distinct from Claude's cream-plus-serif-plus-orange look. Text ≥ 4.5:1, UI borders ≥ 3:1.
 - **Certifications:** only active ones. Bryant holds 10+ active certifications (operator-stated 2026-11-29); the site lists the 7 key ones, the stat shows "10+ active certifications", and both link to Credly for the full list. Expired certifications are never shown.
 - **Typography (2026-11-26, after "it reads like a document"):** self-hosted **Barlow** (regular width) in 400/600/700 from Fontsource, in `public/fonts/` with its OFL licence (the CSP allows only same-origin fonts). Display type (name, role line, section titles, header, nav, buttons) is uppercase and letter-spaced; the overview is a larger lead paragraph with an army rule. No condensed or "Arial Narrow" fallbacks: they rendered as squeezed, distorted text.
+- **V2 interactions (branch `v2`, 2026-11-29; V1 is tagged `v1` on `main`):**
+  - **Header:** a frosted, translucent cream bar instead of the army band. It gains a shadow once scrolled.
+  - **Nav:** an animated army underline on hover, and the current section highlighted as you scroll (`aria-current`).
+  - **Phones and tablets:** a menu button with an animated dropdown below 900px.
+  - **"More highlights":** animates open and closed where the browser supports it.
+  - **Clickable things only:** press feedback on buttons, a lift on the Credly stat and the starters, and a back-to-top button.
+  - **Chat:** the panel slides or rises in, and new messages fade up.
+  - **Timing:** motion follows the UI/UX skill's rules: 160–300ms, exits faster than entrances, transform and opacity only, all off under reduced motion.
 - **Layout polish:** soft elevation shadows instead of khaki outlines; a two-column desktop hero (identity left, 2×2 stats right) that stacks when the chat panel is open; the nav wraps instead of scrolling (no scroll bar), and the header is sticky from 768px but static on phones.
 
 Palette B notes (history):
