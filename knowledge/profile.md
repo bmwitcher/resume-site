@@ -85,6 +85,7 @@ Cloud Security Engineer, with a focus on vulnerability and exposure management.
 - B.S., Business Administration and Management, Virginia Commonwealth University, 2008
 
 ## Certifications
+Bryant holds 10+ active certifications. The key ones are listed below; the full, verified list is on Credly (link under "How to reach Bryant"). Don't name any certification that isn't listed here: for others, point to Credly.
 - AWS Certified Security – Specialty
 - AWS Certified Solutions Architect – Professional
 - AWS Certified DevOps Engineer – Professional
@@ -116,7 +117,7 @@ Cloud Security Engineer, with a focus on vulnerability and exposure management.
 ## Why Bryant would be a strong hire
 - Measurable risk reduction: removed 92% of critical cloud exposure in three months.
 - Modern exposure management: moved a program from periodic scanning to continuous, risk-based exposure management that engineering adopted as its standard.
-- Hands-on with the tooling that matters: leads an enterprise Wiz rollout, automates with Python and Splunk SOAR, and builds with Terraform; backed by seven active certifications including AWS Security Specialty, two AWS Professional certifications and CKA.
+- Hands-on with the tooling that matters: leads an enterprise Wiz rollout, automates with Python and Splunk SOAR, and builds with Terraform; backed by 10+ active certifications including AWS Security Specialty, two AWS Professional certifications and CKA.
 - Communicates risk upward: reports exposure trends and SLA attainment to directors and VPs and supports regulatory exams.
 
 ## Topics the assistant must not discuss

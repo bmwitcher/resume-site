@@ -1024,6 +1024,11 @@ h4.tile-title {
   color: var(--accent);
 }
 
+.cert-note {
+  margin: 1.25rem 0 0;
+  color: var(--text-muted);
+}
+
 .cert-more {
   margin: 1.25rem 0 0;
 }
