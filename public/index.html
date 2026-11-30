@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Bryant Witcher | Cloud Security Engineer">
   <meta property="og:description" content="Cloud Security Engineering | Vulnerability &amp; Exposure Management | Wiz &amp; CNAPP | Cloud Security Controls | Terraform &amp; IaC | AI-Driven Security Automation">
-  <meta name="theme-color" content="#FBF8EF">
+  <meta name="theme-color" content="#171A12">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234B5320'/%3E%3Cpath d='M16 5l9 3.5v6.5c0 6-3.9 10.4-9 12-5.1-1.6-9-6-9-12V8.5z' fill='none' stroke='%23F5F0E1' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/styles.css">
   <!-- Local module only: the CSP allows script-src 'self' and nothing inline. -->
@@ -16,6 +16,10 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Reading progress (decorative). CSS scroll timelines drive it; app.js
+       updates it in browsers without them. -->
+  <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- Decorative icon sprite. Icons are referenced with <use> and styled by CSS classes. -->
   <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -66,301 +70,376 @@
     </div>
   </header>
 
-  <main id="main" class="container">
-    <section id="top" class="hero" aria-labelledby="hero-name">
-      <p class="badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Remote · Richmond, VA</p>
-      <h1 id="hero-name"><span class="name">Bryant Witcher</span></h1>
-      <p class="hero-role">Cloud Security Engineer</p>
-      <ul class="focus-list" aria-label="Focus areas">
-        <li>Cloud Security Engineering</li>
-        <li>Vulnerability &amp; Exposure Management</li>
-        <li>Wiz &amp; CNAPP</li>
-        <li>Cloud Security Controls</li>
-        <li>Terraform &amp; IaC</li>
-        <li>AI-Driven Security Automation</li>
-      </ul>
-      <div class="hero-actions">
-        <button type="button" class="btn btn-primary js-only" data-chat-open aria-controls="chat-panel" aria-expanded="false">
-          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>Ask My AI Assistant
-        </button>
+  <main id="main">
+    <section id="top" class="hero theme-dark" aria-labelledby="hero-name">
+      <div class="container hero-container">
+        <div class="hero-layout">
+          <div class="hero-main">
+            <p class="badge"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"/></svg>Remote · Richmond, VA</p>
+            <h1 id="hero-name"><span class="name">Bryant Witcher</span></h1>
+            <p class="hero-role">Cloud Security Engineer</p>
+            <ul class="focus-list" aria-label="Focus areas">
+              <li>Cloud Security Engineering</li>
+              <li>Vulnerability &amp; Exposure Management</li>
+              <li>Wiz &amp; CNAPP</li>
+              <li>Cloud Security Controls</li>
+              <li>Terraform &amp; IaC</li>
+              <li>AI-Driven Security Automation</li>
+            </ul>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary js-only" data-chat-open aria-controls="chat-panel" aria-expanded="false">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>Ask My AI Assistant
+              </button>
+              <a class="btn btn-secondary" href="#experience">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg>View Experience
+              </a>
+            </div>
+          </div>
+          <!-- Each number is in the HTML for no-JS readers. app.js may count the
+               aria-hidden copy up from 0; screen readers get the hidden final value. -->
+          <ul class="stats" aria-label="Highlights">
+            <li class="stat stat-card"><span class="stat-num" aria-hidden="true" data-count="92" data-suffix="%">92%</span><span class="visually-hidden">92%</span> <span class="stat-label">critical cloud exposure eliminated in three months</span></li>
+            <li class="stat stat-card"><span class="stat-num" aria-hidden="true" data-count="250" data-suffix="+">250+</span><span class="visually-hidden">250+</span> <span class="stat-label">high-severity findings investigated and driven to remediation</span></li>
+            <li class="stat stat-linked">
+              <a class="stat-link stat-card" href="https://www.credly.com/users/bryant-witcher/badges/credly" target="_blank" rel="noopener noreferrer">
+                <span class="stat-num" aria-hidden="true" data-count="10" data-suffix="+">10+</span><span class="visually-hidden">10+</span> <span class="stat-label">active certifications</span>
+                <span class="stat-hint">View on Credly<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="visually-hidden"> (opens Credly in a new tab)</span></span>
+              </a>
+            </li>
+            <li class="stat stat-card"><span class="stat-num" aria-hidden="true" data-count="13" data-suffix="">13</span><span class="visually-hidden">13</span> <span class="stat-label">people on the cloud and security team Bryant built and led</span></li>
+          </ul>
+        </div>
       </div>
-      <ul class="stats" aria-label="Highlights">
-        <li class="stat"><span class="stat-value">92%</span> <span class="stat-label">critical cloud exposure eliminated in three months</span></li>
-        <li class="stat"><span class="stat-value">250+</span> <span class="stat-label">high-severity findings investigated and driven to remediation</span></li>
-        <li class="stat stat-linked">
-          <a class="stat-link" href="https://www.credly.com/users/bryant-witcher/badges/credly" target="_blank" rel="noopener noreferrer">
-            <span class="stat-value">10+</span> <span class="stat-label">active certifications</span>
-            <span class="stat-hint">View on Credly<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg><span class="visually-hidden"> (opens Credly in a new tab)</span></span>
-          </a>
-        </li>
-        <li class="stat"><span class="stat-value">13</span> <span class="stat-label">people on the cloud and security team Bryant built and led</span></li>
-      </ul>
+      <a class="scroll-cue" href="#overview" aria-label="Scroll to overview">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg>
+      </a>
     </section>
 
-    <section id="overview" class="section" aria-labelledby="overview-title">
-      <div class="card" data-reveal>
-        <h2 id="overview-title" class="section-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user"/></svg>Professional Overview</h2>
-        <p class="overview-text">Bryant Witcher is a cloud security professional specializing in multi-cloud security, vulnerability and exposure management, cloud incident response, and container security. His technical expertise spans AWS, Azure, Google Cloud, Kubernetes, Terraform, infrastructure as code (IaC), and security automation. He is particularly passionate about vulnerability analysis and remediation, engineering preventive security controls, AI-assisted development workflows, and building AI agents that enhance security operations and engineering capabilities.</p>
-      </div>
-    </section>
-
-    <section id="interests" class="section" aria-labelledby="interests-title">
-      <div class="card" data-reveal>
-        <h2 id="interests-title" class="section-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg>What Bryant Loves Working On</h2>
-        <ul class="tile-grid">
-          <li class="tile interest">
-            <svg class="icon tile-icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
-            <h3 class="tile-title">Vulnerability Management &amp; Analysis</h3>
-            <p>Bryant developed a risk-based prioritization model using EPSS, CISA KEV, exploitability and asset criticality, and drives each finding to closure with environment owners or to documented risk acceptance.</p>
-          </li>
-          <li class="tile interest">
-            <svg class="icon tile-icon" aria-hidden="true" focusable="false"><use href="#i-cpu"/></svg>
-            <h3 class="tile-title">AI-Assisted Code Workflows &amp; Building AI Agents</h3>
-            <p>Bryant holds the Google Cloud Generative AI Leader certification and applies generative AI to security engineering and operations. He developed a Windows Incident Response AI agent to streamline investigations, accelerate threat analysis, and reduce manual effort. The recruiter assistant featured on this site, which answers questions exclusively from his resume, is another example of his experience building purpose-driven AI agents.</p>
-          </li>
-          <li class="tile interest">
-            <svg class="icon tile-icon" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg>
-            <h3 class="tile-title">Terraform &amp; Infrastructure as Code</h3>
-            <p>At ThreatConnect, Bryant hardened 250+ production servers to CIS Benchmarks using Terraform modules with embedded configuration validation.</p>
-          </li>
-        </ul>
+    <section id="overview" class="band band-a" aria-labelledby="overview-title">
+      <div class="container">
+        <div class="section-grid">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow" aria-hidden="true">01</p>
+            <h2 id="overview-title" class="section-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-user"/></svg>Professional Overview</h2>
+          </div>
+          <div class="section-body" data-reveal>
+            <p class="overview-text">Bryant Witcher is a cloud security professional specializing in multi-cloud security, vulnerability and exposure management, cloud incident response, and container security. His technical expertise spans AWS, Azure, Google Cloud, Kubernetes, Terraform, infrastructure as code (IaC), and security automation. He is particularly passionate about vulnerability analysis and remediation, engineering preventive security controls, AI-assisted development workflows, and building AI agents that enhance security operations and engineering capabilities.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="achievements" class="section" aria-labelledby="achievements-title">
-      <div class="card" data-reveal>
-        <h2 id="achievements-title" class="section-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"/></svg>Signature Achievements</h2>
-        <ul class="tile-grid">
-          <li class="tile">
-            <svg class="icon tile-icon" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg>
-            <h3 class="tile-title">Enterprise Wiz Implementation</h3>
-            <p>Leads the enterprise Wiz implementation at USAA across AWS and OpenShift, owning rollout sequencing, integration design, scan coverage standards and day-to-day operational use with infrastructure and engineering teams.</p>
-          </li>
-          <li class="tile">
-            <svg class="icon tile-icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
-            <h3 class="tile-title">Continuous, Risk-Based Exposure Management</h3>
-            <p>Drove the shift from periodic vulnerability scanning toward continuous exposure management, replacing CVSS-only ranking with a risk-based model weighting EPSS, CISA KEV, exploitability and asset criticality, which engineering adopted as the remediation sequencing standard.</p>
-          </li>
-          <li class="tile">
-            <svg class="icon tile-icon" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg>
-            <h3 class="tile-title"><span class="tile-figure">92%</span> of Critical Cloud Exposure Eliminated</h3>
-            <p>Eliminated 92% of critical cloud exposure in three months by investigating and driving remediation of 250+ high-severity findings across multi-account AWS and Azure.</p>
-          </li>
-          <li class="tile">
-            <svg class="icon tile-icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>
-            <h3 class="tile-title">First Container Security Framework</h3>
-            <p>Built the organization's first container security framework, mapping procedures to NIST 800-53, NIST CSF and NIST SSDF, giving engineering a repeatable standard for securing workloads at scale.</p>
-          </li>
-          <li class="tile">
-            <svg class="icon tile-icon" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg>
-            <h3 class="tile-title">Exposure Operations Automation</h3>
-            <p>Automates exposure operations with Python and Splunk SOAR, building playbooks that enrich findings, route them to environment owners and track remediation to closure against SLA.</p>
-          </li>
-        </ul>
+    <section id="interests" class="band band-b" aria-labelledby="interests-title">
+      <div class="container">
+        <div class="section-grid is-wide">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow" aria-hidden="true">02</p>
+            <h2 id="interests-title" class="section-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-compass"/></svg>What Bryant Loves Working On</h2>
+          </div>
+          <div class="section-body" data-reveal>
+            <ul class="tile-grid interest-grid stagger">
+              <li class="tile interest">
+                <svg class="icon tile-icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+                <h3 class="tile-title">Vulnerability Management &amp; Analysis</h3>
+                <p>Bryant developed a risk-based prioritization model using EPSS, CISA KEV, exploitability and asset criticality, and drives each finding to closure with environment owners or to documented risk acceptance.</p>
+              </li>
+              <li class="tile interest">
+                <svg class="icon tile-icon" aria-hidden="true" focusable="false"><use href="#i-cpu"/></svg>
+                <h3 class="tile-title">AI-Assisted Code Workflows &amp; Building AI Agents</h3>
+                <p>Bryant holds the Google Cloud Generative AI Leader certification and applies generative AI to security engineering and operations. He developed a Windows Incident Response AI agent to streamline investigations, accelerate threat analysis, and reduce manual effort. The recruiter assistant featured on this site, which answers questions exclusively from his resume, is another example of his experience building purpose-driven AI agents.</p>
+              </li>
+              <li class="tile interest">
+                <svg class="icon tile-icon" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg>
+                <h3 class="tile-title">Terraform &amp; Infrastructure as Code</h3>
+                <p>At ThreatConnect, Bryant hardened 250+ production servers to CIS Benchmarks using Terraform modules with embedded configuration validation.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="experience" class="section" aria-labelledby="experience-title">
-      <div class="card" data-reveal>
-        <h2 id="experience-title" class="section-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg>Experience</h2>
-        <ol class="timeline">
-          <li class="timeline-item">
-            <article class="role">
-              <h3 class="role-title">Senior Cloud Security Engineer, Cloud Threat Response</h3>
-              <p class="role-meta"><span class="role-org">USAA</span><span>San Antonio, TX · Remote</span><span class="role-dates">2021 – Present</span></p>
-              <ul class="bullets">
-                <li>Operates Wiz across AWS, Azure, GCP and OpenShift for cloud security posture management (CSPM), vulnerability detection and attack-path analysis, and led the enterprise implementation covering rollout sequencing, integration design and scan coverage standards.</li>
-                <li>Investigates and remediates cloud security findings, including misconfigurations, exposed services, excessive IAM and CIEM permissions and vulnerable workloads, driving each to closure with environment owners or to documented risk acceptance.</li>
-                <li>Owns cloud vulnerability and exposure management end to end: scan coverage validation, asset inventory accuracy, false-positive analysis, risk-based prioritization and remediation tracking against SLA.</li>
-                <li>Developed and operationalized a risk-based prioritization model using EPSS, CISA KEV, exploitability and asset criticality, moving the program from periodic scanning toward continuous exposure management.</li>
-                <li>Analyzes security events and investigates incidents within the Cyber Threat Operations Center across cloud, endpoint, container and SaaS evidence sources, including containment and threat hunting.</li>
-                <li>Engineers infrastructure security fundamentals across the cloud estate: IAM and CIEM, network segmentation, encryption and key management, host hardening to CIS Benchmarks, and logging coverage.</li>
-              </ul>
-              <details class="more">
-                <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg>5 more USAA highlights</summary>
-                <ul class="bullets">
-                  <li>Automates exposure operations using Python and Splunk SOAR, developing playbooks that enrich findings, generate and route tickets, notify owners and track remediation to closure.</li>
-                  <li>Monitors emerging threats and translates new CVEs and exploit activity into targeted exposure assessments and remediation guidance for affected environment owners.</li>
-                  <li>Provides Director and VP audiences with exposure trends, remediation progress and SLA attainment, and supports audit and regulatory examination under PCI DSS, GLBA and FFIEC in a highly regulated environment.</li>
-                  <li>Led a high-profile Mandiant Purple Team exercise from start to finish, surfacing systemic weaknesses across cloud IAM paths, CI/CD and container runtime, and drove the resulting remediation program.</li>
-                  <li>Served as acting team lead on a 12-month assignment (2024 to 2025): set priorities, distributed workload and mentored analysts.</li>
+    <section id="achievements" class="band band-a" aria-labelledby="achievements-title">
+      <div class="container">
+        <div class="section-grid is-wide">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow" aria-hidden="true">03</p>
+            <h2 id="achievements-title" class="section-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-target"/></svg>Signature Achievements</h2>
+          </div>
+          <div class="section-body" data-reveal>
+            <ul class="bento stagger">
+              <li class="tile">
+                <svg class="icon tile-icon" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg>
+                <h3 class="tile-title">Enterprise Wiz Implementation</h3>
+                <p>Leads the enterprise Wiz implementation at USAA across AWS and OpenShift, owning rollout sequencing, integration design, scan coverage standards and day-to-day operational use with infrastructure and engineering teams.</p>
+              </li>
+              <li class="tile">
+                <svg class="icon tile-icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+                <h3 class="tile-title">Continuous, Risk-Based Exposure Management</h3>
+                <p>Drove the shift from periodic vulnerability scanning toward continuous exposure management, replacing CVSS-only ranking with a risk-based model weighting EPSS, CISA KEV, exploitability and asset criticality, which engineering adopted as the remediation sequencing standard.</p>
+              </li>
+              <li class="tile tile-featured theme-dark">
+                <svg class="icon tile-icon" aria-hidden="true" focusable="false"><use href="#i-chart"/></svg>
+                <h3 class="tile-title"><span class="tile-figure">92%</span> of Critical Cloud Exposure Eliminated</h3>
+                <p>Eliminated 92% of critical cloud exposure in three months by investigating and driving remediation of 250+ high-severity findings across multi-account AWS and Azure.</p>
+              </li>
+              <li class="tile">
+                <svg class="icon tile-icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>
+                <h3 class="tile-title">First Container Security Framework</h3>
+                <p>Built the organization's first container security framework, mapping procedures to NIST 800-53, NIST CSF and NIST SSDF, giving engineering a repeatable standard for securing workloads at scale.</p>
+              </li>
+              <li class="tile">
+                <svg class="icon tile-icon" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg>
+                <h3 class="tile-title">Exposure Operations Automation</h3>
+                <p>Automates exposure operations with Python and Splunk SOAR, building playbooks that enrich findings, route them to environment owners and track remediation to closure against SLA.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="band band-b" aria-labelledby="experience-title">
+      <div class="container">
+        <div class="section-grid">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow" aria-hidden="true">04</p>
+            <h2 id="experience-title" class="section-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg>Experience</h2>
+          </div>
+          <div class="section-body">
+            <ol class="timeline">
+              <li class="timeline-item" data-reveal>
+                <article class="role">
+                  <h3 class="role-title">Senior Cloud Security Engineer, Cloud Threat Response</h3>
+                  <p class="role-meta"><span class="role-org">USAA</span><span>San Antonio, TX · Remote</span><span class="role-dates">2021 – Present</span></p>
+                  <ul class="bullets">
+                    <li>Operates Wiz across AWS, Azure, GCP and OpenShift for cloud security posture management (CSPM), vulnerability detection and attack-path analysis, and led the enterprise implementation covering rollout sequencing, integration design and scan coverage standards.</li>
+                    <li>Investigates and remediates cloud security findings, including misconfigurations, exposed services, excessive IAM and CIEM permissions and vulnerable workloads, driving each to closure with environment owners or to documented risk acceptance.</li>
+                    <li>Owns cloud vulnerability and exposure management end to end: scan coverage validation, asset inventory accuracy, false-positive analysis, risk-based prioritization and remediation tracking against SLA.</li>
+                    <li>Developed and operationalized a risk-based prioritization model using EPSS, CISA KEV, exploitability and asset criticality, moving the program from periodic scanning toward continuous exposure management.</li>
+                    <li>Analyzes security events and investigates incidents within the Cyber Threat Operations Center across cloud, endpoint, container and SaaS evidence sources, including containment and threat hunting.</li>
+                    <li>Engineers infrastructure security fundamentals across the cloud estate: IAM and CIEM, network segmentation, encryption and key management, host hardening to CIS Benchmarks, and logging coverage.</li>
+                  </ul>
+                  <details class="more">
+                    <summary><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg>5 more USAA highlights</summary>
+                    <ul class="bullets">
+                      <li>Automates exposure operations using Python and Splunk SOAR, developing playbooks that enrich findings, generate and route tickets, notify owners and track remediation to closure.</li>
+                      <li>Monitors emerging threats and translates new CVEs and exploit activity into targeted exposure assessments and remediation guidance for affected environment owners.</li>
+                      <li>Provides Director and VP audiences with exposure trends, remediation progress and SLA attainment, and supports audit and regulatory examination under PCI DSS, GLBA and FFIEC in a highly regulated environment.</li>
+                      <li>Led a high-profile Mandiant Purple Team exercise from start to finish, surfacing systemic weaknesses across cloud IAM paths, CI/CD and container runtime, and drove the resulting remediation program.</li>
+                      <li>Served as acting team lead on a 12-month assignment (2024 to 2025): set priorities, distributed workload and mentored analysts.</li>
+                    </ul>
+                  </details>
+                </article>
+              </li>
+              <li class="timeline-item" data-reveal>
+                <article class="role">
+                  <h3 class="role-title">DevOps Engineer</h3>
+                  <p class="role-meta"><span class="role-org">ThreatConnect</span><span>Arlington, VA</span><span class="role-dates">2020 – 2021</span></p>
+                  <ul class="bullets">
+                    <li>Hardened 250+ production servers to CIS Benchmarks using Terraform modules with embedded configuration validation, eliminating control drift across 100+ managed environments.</li>
+                    <li>Embedded automated security and compliance validation into GitLab CI/CD pipelines, blocking non-compliant infrastructure from reaching production.</li>
+                  </ul>
+                </article>
+              </li>
+              <li class="timeline-item" data-reveal>
+                <article class="role">
+                  <h3 class="role-title">Director of Cloud Operations</h3>
+                  <p class="role-meta"><span class="role-org">Level Up In Tech</span><span>Midlothian, VA · Concurrent, part-time</span><span class="role-dates">2020 – 2024</span></p>
+                  <ul class="bullets">
+                    <li>Built and led a 13-person cloud and security team over four years.</li>
+                    <li>Mentored 200+ engineers and clients across AWS, Azure, Terraform, Kubernetes, Docker and Linux.</li>
+                  </ul>
+                </article>
+              </li>
+              <li class="timeline-item" data-reveal>
+                <article class="role">
+                  <h3 class="role-title">IT Professional, Law Enforcement</h3>
+                  <p class="role-meta"><span class="role-org">County of Henrico</span><span>Henrico, VA</span><span class="role-dates">2012 – 2020</span></p>
+                  <ul class="bullets">
+                    <li>Administered and secured enterprise infrastructure for a public-safety environment with strict availability, access-control and data-integrity requirements.</li>
+                  </ul>
+                </article>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="band band-a" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-grid">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow" aria-hidden="true">05</p>
+            <h2 id="skills-title" class="section-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg>Strengths &amp; Skills</h2>
+          </div>
+          <div class="section-body" data-reveal>
+            <h3 class="subsection-title">Strengths</h3>
+            <div class="tile-grid strength-grid stagger">
+              <div class="tile">
+                <h4 class="tile-title">Exposure Management</h4>
+                <ul class="chips">
+                  <li>Continuous exposure programs</li><li>Risk-based prioritization</li><li>Attack-path analysis</li><li>SLA tracking and risk acceptance</li>
                 </ul>
-              </details>
-            </article>
-          </li>
-          <li class="timeline-item">
-            <article class="role">
-              <h3 class="role-title">DevOps Engineer</h3>
-              <p class="role-meta"><span class="role-org">ThreatConnect</span><span>Arlington, VA</span><span class="role-dates">2020 – 2021</span></p>
-              <ul class="bullets">
-                <li>Hardened 250+ production servers to CIS Benchmarks using Terraform modules with embedded configuration validation, eliminating control drift across 100+ managed environments.</li>
-                <li>Embedded automated security and compliance validation into GitLab CI/CD pipelines, blocking non-compliant infrastructure from reaching production.</li>
-              </ul>
-            </article>
-          </li>
-          <li class="timeline-item">
-            <article class="role">
-              <h3 class="role-title">Director of Cloud Operations</h3>
-              <p class="role-meta"><span class="role-org">Level Up In Tech</span><span>Midlothian, VA · Concurrent, part-time</span><span class="role-dates">2020 – 2024</span></p>
-              <ul class="bullets">
-                <li>Built and led a 13-person cloud and security team over four years.</li>
-                <li>Mentored 200+ engineers and clients across AWS, Azure, Terraform, Kubernetes, Docker and Linux.</li>
-              </ul>
-            </article>
-          </li>
-          <li class="timeline-item">
-            <article class="role">
-              <h3 class="role-title">IT Professional, Law Enforcement</h3>
-              <p class="role-meta"><span class="role-org">County of Henrico</span><span>Henrico, VA</span><span class="role-dates">2012 – 2020</span></p>
-              <ul class="bullets">
-                <li>Administered and secured enterprise infrastructure for a public-safety environment with strict availability, access-control and data-integrity requirements.</li>
-              </ul>
-            </article>
-          </li>
-        </ol>
-      </div>
-    </section>
+              </div>
+              <div class="tile">
+                <h4 class="tile-title">Cloud Posture</h4>
+                <ul class="chips">
+                  <li>Misconfiguration assessment</li><li>Multi-account coverage validation</li><li>Secure configuration standards</li><li>Drift detection</li>
+                </ul>
+              </div>
+              <div class="tile">
+                <h4 class="tile-title">Container and Infrastructure</h4>
+                <ul class="chips">
+                  <li>Image and registry security</li><li>Admission control and runtime monitoring</li><li>Host hardening</li><li>Network segmentation</li>
+                </ul>
+              </div>
+              <div class="tile">
+                <h4 class="tile-title">Finding Lifecycle</h4>
+                <ul class="chips">
+                  <li>Investigation and triage</li><li>Owner outreach and closure</li><li>False-positive analysis</li><li>Posture and metrics reporting</li>
+                </ul>
+              </div>
+            </div>
 
-    <section id="skills" class="section" aria-labelledby="skills-title">
-      <div class="card" data-reveal>
-        <h2 id="skills-title" class="section-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-layers"/></svg>Strengths &amp; Skills</h2>
-
-        <h3 class="subsection-title">Strengths</h3>
-        <div class="tile-grid">
-          <div class="tile">
-            <h4 class="tile-title">Exposure Management</h4>
-            <ul class="chips">
-              <li>Continuous exposure programs</li><li>Risk-based prioritization</li><li>Attack-path analysis</li><li>SLA tracking and risk acceptance</li>
-            </ul>
-          </div>
-          <div class="tile">
-            <h4 class="tile-title">Cloud Posture</h4>
-            <ul class="chips">
-              <li>Misconfiguration assessment</li><li>Multi-account coverage validation</li><li>Secure configuration standards</li><li>Drift detection</li>
-            </ul>
-          </div>
-          <div class="tile">
-            <h4 class="tile-title">Container and Infrastructure</h4>
-            <ul class="chips">
-              <li>Image and registry security</li><li>Admission control and runtime monitoring</li><li>Host hardening</li><li>Network segmentation</li>
-            </ul>
-          </div>
-          <div class="tile">
-            <h4 class="tile-title">Finding Lifecycle</h4>
-            <ul class="chips">
-              <li>Investigation and triage</li><li>Owner outreach and closure</li><li>False-positive analysis</li><li>Posture and metrics reporting</li>
-            </ul>
-          </div>
-        </div>
-
-        <h3 class="subsection-title">Skills</h3>
-        <div class="tile-grid">
-          <div class="tile">
-            <h4 class="tile-title">Cloud Security Platforms</h4>
-            <ul class="chips">
-              <li>Wiz</li><li>Prisma Cloud</li><li>CSPM</li><li>CNAPP</li><li>CIEM</li><li>Attack-path analysis</li><li>Cloud workload protection</li>
-            </ul>
-          </div>
-          <div class="tile">
-            <h4 class="tile-title">Exposure Management</h4>
-            <ul class="chips">
-              <li>EPSS</li><li>CISA KEV</li><li>CVSS</li><li>Scan coverage validation</li><li>Asset inventory</li><li>SLA tracking</li><li>Risk acceptance</li>
-            </ul>
-          </div>
-          <div class="tile">
-            <h4 class="tile-title">Cloud Platforms</h4>
-            <ul class="chips">
-              <li>AWS</li><li>Azure</li><li>GCP</li><li>Multi-account design</li><li>Cloud IAM</li><li>Networking and segmentation</li><li>KMS and encryption</li><li>CloudTrail and CloudWatch</li>
-            </ul>
-          </div>
-          <div class="tile">
-            <h4 class="tile-title">Containers</h4>
-            <ul class="chips">
-              <li>Kubernetes</li><li>OpenShift</li><li>EKS</li><li>Docker</li><li>RBAC and workload identity</li><li>Image and registry security</li><li>Admission control</li><li>Runtime security</li>
-            </ul>
-          </div>
-          <div class="tile">
-            <h4 class="tile-title">Automation and Infrastructure as Code</h4>
-            <ul class="chips">
-              <li>Python</li><li>Bash</li><li>Splunk SOAR</li><li>REST APIs</li><li>Terraform</li><li>CloudFormation</li><li>GitLab CI/CD</li>
-            </ul>
-          </div>
-          <div class="tile">
-            <h4 class="tile-title">Security Operations and Tooling</h4>
-            <ul class="chips">
-              <li>Security event analysis</li><li>Incident investigation</li><li>Threat hunting</li><li>Purple teaming</li><li>Splunk</li><li>CrowdStrike Falcon</li><li>Tenable/Nessus</li><li>ELK</li>
-            </ul>
-          </div>
-          <div class="tile">
-            <h4 class="tile-title">Frameworks and Compliance</h4>
-            <ul class="chips">
-              <li>NIST CSF</li><li>NIST 800-53</li><li>CIS Benchmarks</li><li>NIST SSDF</li><li>OWASP</li><li>PCI DSS</li><li>SOC 2</li><li>GLBA</li><li>FFIEC</li>
-            </ul>
+            <h3 class="subsection-title">Skills</h3>
+            <!-- Without JS: seven headed chip lists. app.js turns them into
+                 accessible tabs, building the tab buttons from these headings. -->
+            <div class="skill-tabs" data-skill-tabs>
+              <div class="skill-panel" id="skills-platforms" data-skill-panel>
+                <h4 class="skill-heading">Cloud Security Platforms</h4>
+                <ul class="chips">
+                  <li>Wiz</li><li>Prisma Cloud</li><li>CSPM</li><li>CNAPP</li><li>CIEM</li><li>Attack-path analysis</li><li>Cloud workload protection</li>
+                </ul>
+              </div>
+              <div class="skill-panel" id="skills-exposure" data-skill-panel>
+                <h4 class="skill-heading">Exposure Management</h4>
+                <ul class="chips">
+                  <li>EPSS</li><li>CISA KEV</li><li>CVSS</li><li>Scan coverage validation</li><li>Asset inventory</li><li>SLA tracking</li><li>Risk acceptance</li>
+                </ul>
+              </div>
+              <div class="skill-panel" id="skills-cloud" data-skill-panel>
+                <h4 class="skill-heading">Cloud Platforms</h4>
+                <ul class="chips">
+                  <li>AWS</li><li>Azure</li><li>GCP</li><li>Multi-account design</li><li>Cloud IAM</li><li>Networking and segmentation</li><li>KMS and encryption</li><li>CloudTrail and CloudWatch</li>
+                </ul>
+              </div>
+              <div class="skill-panel" id="skills-containers" data-skill-panel>
+                <h4 class="skill-heading">Containers</h4>
+                <ul class="chips">
+                  <li>Kubernetes</li><li>OpenShift</li><li>EKS</li><li>Docker</li><li>RBAC and workload identity</li><li>Image and registry security</li><li>Admission control</li><li>Runtime security</li>
+                </ul>
+              </div>
+              <div class="skill-panel" id="skills-automation" data-skill-panel>
+                <h4 class="skill-heading">Automation and Infrastructure as Code</h4>
+                <ul class="chips">
+                  <li>Python</li><li>Bash</li><li>Splunk SOAR</li><li>REST APIs</li><li>Terraform</li><li>CloudFormation</li><li>GitLab CI/CD</li>
+                </ul>
+              </div>
+              <div class="skill-panel" id="skills-secops" data-skill-panel>
+                <h4 class="skill-heading">Security Operations and Tooling</h4>
+                <ul class="chips">
+                  <li>Security event analysis</li><li>Incident investigation</li><li>Threat hunting</li><li>Purple teaming</li><li>Splunk</li><li>CrowdStrike Falcon</li><li>Tenable/Nessus</li><li>ELK</li>
+                </ul>
+              </div>
+              <div class="skill-panel" id="skills-frameworks" data-skill-panel>
+                <h4 class="skill-heading">Frameworks and Compliance</h4>
+                <ul class="chips">
+                  <li>NIST CSF</li><li>NIST 800-53</li><li>CIS Benchmarks</li><li>NIST SSDF</li><li>OWASP</li><li>PCI DSS</li><li>SOC 2</li><li>GLBA</li><li>FFIEC</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="certifications" class="section" aria-labelledby="certifications-title">
-      <div class="card" data-reveal>
-        <h2 id="certifications-title" class="section-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>Certifications</h2>
-        <ul class="cert-list">
-          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>AWS Certified Security – Specialty</li>
-          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>AWS Certified Solutions Architect – Professional</li>
-          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>AWS Certified DevOps Engineer – Professional</li>
-          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>AWS Certified Solutions Architect – Associate</li>
-          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>Certified Kubernetes Administrator (CKA)</li>
-          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>Google Cloud Generative AI Leader</li>
-          <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>GitLab Certified Associate</li>
-        </ul>
-        <p class="cert-note">Bryant holds 10+ active certifications. Key certifications are listed above; the full, verified list is on Credly.</p>
-        <p class="cert-more">
-          <a class="btn btn-secondary" href="https://www.credly.com/users/bryant-witcher/badges/credly" target="_blank" rel="noopener noreferrer">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg>View all badges on Credly <span class="link-hint">(opens in new tab)</span>
-          </a>
-        </p>
+    <section id="certifications" class="band band-b" aria-labelledby="certifications-title">
+      <div class="container">
+        <div class="section-grid is-wide">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow" aria-hidden="true">06</p>
+            <h2 id="certifications-title" class="section-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-shield"/></svg>Certifications</h2>
+          </div>
+          <div class="section-body" data-reveal>
+            <ul class="cert-grid stagger">
+              <li class="cert"><span class="cert-mark" aria-hidden="true">AWS</span><span class="cert-name">AWS Certified Security – Specialty</span></li>
+              <li class="cert"><span class="cert-mark" aria-hidden="true">AWS</span><span class="cert-name">AWS Certified Solutions Architect – Professional</span></li>
+              <li class="cert"><span class="cert-mark" aria-hidden="true">AWS</span><span class="cert-name">AWS Certified DevOps Engineer – Professional</span></li>
+              <li class="cert"><span class="cert-mark" aria-hidden="true">AWS</span><span class="cert-name">AWS Certified Solutions Architect – Associate</span></li>
+              <li class="cert"><span class="cert-mark" aria-hidden="true">K8s</span><span class="cert-name">Certified Kubernetes Administrator (CKA)</span></li>
+              <li class="cert"><span class="cert-mark" aria-hidden="true">G</span><span class="cert-name">Google Cloud Generative AI Leader</span></li>
+              <li class="cert"><span class="cert-mark" aria-hidden="true">GL</span><span class="cert-name">GitLab Certified Associate</span></li>
+            </ul>
+            <p class="cert-note">Bryant holds 10+ active certifications. Key certifications are listed above; the full, verified list is on Credly.</p>
+            <p class="cert-more">
+              <a class="btn btn-secondary" href="https://www.credly.com/users/bryant-witcher/badges/credly" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"/></svg>View all badges on Credly <span class="link-hint">(opens in new tab)</span>
+              </a>
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="education" class="section" aria-labelledby="education-title">
-      <div class="card" data-reveal>
-        <h2 id="education-title" class="section-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cap"/></svg>Education</h2>
-        <ul class="edu-list">
-          <li>
-            <h3 class="edu-degree">Doctorate of Business Administration, Information Technology Specialization</h3>
-            <p class="edu-meta"><span>South College</span><span class="pill">In progress</span></p>
-          </li>
-          <li>
-            <h3 class="edu-degree">M.S., Cyber Security and Information Assurance</h3>
-            <p class="edu-meta"><span>Western Governors University</span><span class="edu-year">2022</span></p>
-          </li>
-          <li>
-            <h3 class="edu-degree">B.S., Business Administration and Management</h3>
-            <p class="edu-meta"><span>Virginia Commonwealth University</span><span class="edu-year">2008</span></p>
-          </li>
-        </ul>
-        <h3 class="subsection-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book"/></svg>Publication</h3>
-        <p class="publication">Witcher, B. (2024). <cite>Cloud Security Operations Center: A How-To Guide for SMBs</cite>.</p>
+    <section id="education" class="band band-a" aria-labelledby="education-title">
+      <div class="container">
+        <div class="section-grid">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow" aria-hidden="true">07</p>
+            <h2 id="education-title" class="section-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cap"/></svg>Education</h2>
+          </div>
+          <div class="section-body" data-reveal>
+            <div class="edu-layout">
+              <ul class="edu-list">
+                <li>
+                  <h3 class="edu-degree">Doctorate of Business Administration, Information Technology Specialization</h3>
+                  <p class="edu-meta"><span>South College</span><span class="pill">In progress</span></p>
+                </li>
+                <li>
+                  <h3 class="edu-degree">M.S., Cyber Security and Information Assurance</h3>
+                  <p class="edu-meta"><span>Western Governors University</span><span class="edu-year">2022</span></p>
+                </li>
+                <li>
+                  <h3 class="edu-degree">B.S., Business Administration and Management</h3>
+                  <p class="edu-meta"><span>Virginia Commonwealth University</span><span class="edu-year">2008</span></p>
+                </li>
+              </ul>
+              <div class="publication-block">
+                <h3 class="subsection-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book"/></svg>Publication</h3>
+                <p class="publication">Witcher, B. (2024). <cite>Cloud Security Operations Center: A How-To Guide for SMBs</cite>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="contact" class="section" aria-labelledby="contact-title">
-      <div class="card" data-reveal>
-        <h2 id="contact-title" class="section-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Contact</h2>
-        <p>Connect with Bryant on LinkedIn.<span class="js-only"> You can also ask the AI assistant about Bryant's experience, skills and fit for your role.</span></p>
-        <div class="contact-actions">
-          <a class="btn btn-secondary" href="https://www.linkedin.com/in/bmwitcher" target="_blank" rel="noopener noreferrer">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg>LinkedIn <span class="link-hint">(opens in new tab)</span>
-          </a>
-          <button type="button" class="btn btn-primary js-only" data-chat-open aria-controls="chat-panel" aria-expanded="false">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>Ask My AI Assistant
-          </button>
+    <section id="contact" class="band band-dark theme-dark" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-grid">
+          <div class="section-head" data-reveal>
+            <p class="eyebrow" aria-hidden="true">08</p>
+            <h2 id="contact-title" class="section-title contact-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>Contact</h2>
+          </div>
+          <div class="section-body" data-reveal>
+            <p class="contact-lead">Connect with Bryant on LinkedIn.<span class="js-only"> You can also ask the AI assistant about Bryant's experience, skills and fit for your role.</span></p>
+            <div class="contact-actions">
+              <a class="btn btn-secondary" href="https://www.linkedin.com/in/bmwitcher" target="_blank" rel="noopener noreferrer">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-linkedin"/></svg>LinkedIn <span class="link-hint">(opens in new tab)</span>
+              </a>
+              <button type="button" class="btn btn-primary js-only" data-chat-open aria-controls="chat-panel" aria-expanded="false">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chat"/></svg>Ask My AI Assistant
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer theme-dark">
     <div class="container">
       <p class="footer-inner">© 2026 Bryant Witcher</p>
     </div>

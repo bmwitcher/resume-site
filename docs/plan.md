@@ -33,6 +33,11 @@ Delivered in three phases. Each phase ends at an operator checkpoint.
   - **Clickable things only:** press feedback on buttons, a lift on the Credly stat and the starters, and a back-to-top button.
   - **Chat:** the panel slides or rises in, and new messages fade up.
   - **Timing:** motion follows the UI/UX skill's rules: 160–300ms, exits faster than entrances, transform and opacity only, all off under reduced motion.
+- **V2 full-width redesign (2026-11-29, operator gave design licence):**
+  - **Layout:** full-bleed bands on a 1400px page. Section headings sit in a sticky left column (4fr/8fr) in Overview, Experience, Skills, Education and Contact. Interests, Achievements and Certifications use the full width.
+  - **Hero and header:** a dark night hero (`#171A12`, cream text, brass-light `#D9B45A` accents) with a drifting contour texture and a pointer spotlight, a name hover "stamp", count-up stat cards with hover lift and spotlight, and a scroll cue. The header is fixed and transparent over the hero, turning frosted cream on scroll; the menu button shows below 1200px.
+  - **Sections:** a brass scroll progress bar, an achievements bento with the featured 92% tile, an experience timeline with a date gutter, accessible skill tabs (all lists show without JS), a 4-column certification grid with monograms, and a dark contact band.
+  - **Hover rule:** an operator-approved exception lets the stat cards lift on hover. Other non-link cards change accent or border only.
 - **Layout polish:** soft elevation shadows instead of khaki outlines; a two-column desktop hero (identity left, 2×2 stats right) that stacks when the chat panel is open; the nav wraps instead of scrolling (no scroll bar), and the header is sticky from 768px but static on phones.
 
 Palette B notes (history):

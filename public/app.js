@@ -1,6 +1,9 @@
-// Resume site behaviour: header and navigation, scroll reveal, and the
-// recruiter chat panel.
+// Resume site behaviour: header and navigation, scroll reveal, the hero's
+// count-up and pointer spotlight, the skills tabs, and the recruiter chat panel.
 // Progressive enhancement only: every section is readable without this file.
+// Styling from JS only ever writes CSS custom properties through the CSSOM
+// (element.style.setProperty), which the CSP's style-src 'self' allows; no
+// style attributes are created.
 //
 // Security notes:
 // - Text from the visitor and from the server is only ever assigned with
@@ -23,8 +26,20 @@ function setupNav() {
   const toggle = document.getElementById("nav-toggle");
   const links = [...header.querySelectorAll('.nav-list a[href^="#"]')];
   const toTop = document.querySelector(".to-top");
+  const progress = document.querySelector(".scroll-progress");
+  // Where CSS scroll-driven animations exist, the progress bar needs no JS.
+  const cssProgress = window.CSS?.supports?.("animation-timeline: scroll()") ?? false;
 
-  // Menu dropdown (phones and tablets; CSS shows the button below 900px).
+  // The header is fixed and can wrap to two rows (for example beside the open
+  // chat panel), so its real height feeds the hero's top padding, the sticky
+  // section headings and the anchor offset (CSS reads --header-live).
+  function syncHeaderHeight() {
+    root.style.setProperty("--header-live", `${Math.ceil(header.getBoundingClientRect().height)}px`);
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(syncHeaderHeight).observe(header);
+  else syncHeaderHeight();
+
+  // Menu dropdown (phones, tablets and small laptops; CSS shows the button below 1200px).
   function setMenu(open) {
     header.classList.toggle("menu-open", open);
     toggle?.setAttribute("aria-expanded", String(open));
@@ -43,7 +58,7 @@ function setupNav() {
     document.addEventListener("click", (e) => {
       if (header.classList.contains("menu-open") && !header.contains(e.target)) setMenu(false);
     });
-    window.matchMedia("(max-width: 899.98px)").addEventListener("change", () => setMenu(false));
+    window.matchMedia("(max-width: 1199.98px)").addEventListener("change", () => setMenu(false));
   }
 
   // Highlight the nav link for the section in the middle of the screen.
@@ -77,6 +92,10 @@ function setupNav() {
     header.classList.toggle("is-scrolled", y > 8);
     toTop?.classList.toggle("is-visible", y > 600);
     if (y < 120) clearCurrent(); // back at the hero: no section is current
+    if (progress && !cssProgress) {
+      const max = root.scrollHeight - window.innerHeight;
+      progress.style.setProperty("--progress", String(max > 0 ? Math.min(1, y / max) : 0));
+    }
   }
   window.addEventListener(
     "scroll",
@@ -118,6 +137,196 @@ function setupReveal() {
 
   // The CSS hides unrevealed sections only while this class is present.
   root.classList.add("reveal");
+}
+
+/* ---------- Hero: stat count-up and pointer spotlight ---------- */
+
+const COUNT_UP_MS = 1200;
+
+function isOnScreen(el) {
+  const box = el.getBoundingClientRect();
+  return box.bottom > 0 && box.top < window.innerHeight;
+}
+
+function setupHero() {
+  const hero = document.querySelector(".hero");
+  // Both effects are decorative motion, so reduced motion skips them entirely.
+  if (!hero || reducedMotion.matches) return;
+  setupCountUp(hero);
+  setupSpotlight(hero);
+}
+
+// Counts each stat from 0 to its value once, when it first comes into view.
+// Only the aria-hidden copy changes (textContent only); screen readers read
+// the visually hidden final value, and the HTML already holds the final text.
+function setupCountUp(hero) {
+  if (!("IntersectionObserver" in window)) return;
+  const numbers = [...hero.querySelectorAll(".stat-num[data-count]")];
+
+  function run(el) {
+    const target = Number.parseInt(el.dataset.count ?? "", 10);
+    if (!Number.isFinite(target) || target <= 0) return;
+    const suffix = el.dataset.suffix ?? "";
+    const finalText = el.textContent;
+    const start = performance.now();
+    function frame(now) {
+      const t = Math.min(1, (now - start) / COUNT_UP_MS);
+      const eased = 1 - (1 - t) ** 3; // ease-out cubic
+      el.textContent = t < 1 ? `${Math.round(target * eased)}${suffix}` : finalText;
+      if (t < 1) requestAnimationFrame(frame);
+    }
+    el.textContent = `0${suffix}`;
+    requestAnimationFrame(frame);
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        run(entry.target);
+      }
+    },
+    { threshold: 0.5 },
+  );
+  for (const el of numbers) {
+    // Already visible on load: start now, so the final value doesn't flash first.
+    if (isOnScreen(el)) run(el);
+    else observer.observe(el);
+  }
+}
+
+// A soft glow follows the pointer across the hero (--mx/--my), and a smaller
+// one follows it inside the stat card under it (--cx/--cy). Mouse and
+// trackpad only, and at most one update per frame.
+function setupSpotlight(hero) {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  let latest = null;
+  let queued = false;
+
+  function apply() {
+    queued = false;
+    if (!latest) return;
+    const { x, y, target } = latest;
+    const box = hero.getBoundingClientRect();
+    hero.style.setProperty("--mx", `${Math.round(x - box.left)}px`);
+    hero.style.setProperty("--my", `${Math.round(y - box.top)}px`);
+    const card = target instanceof Element ? target.closest(".stat-card") : null;
+    if (card) {
+      const c = card.getBoundingClientRect();
+      card.style.setProperty("--cx", `${Math.round(x - c.left)}px`);
+      card.style.setProperty("--cy", `${Math.round(y - c.top)}px`);
+    }
+  }
+
+  hero.addEventListener(
+    "pointermove",
+    (e) => {
+      latest = { x: e.clientX, y: e.clientY, target: e.target };
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(apply);
+      }
+    },
+    { passive: true },
+  );
+  hero.classList.add("has-spotlight");
+}
+
+/* ---------- Skills tabs ---------- */
+
+// Turns the seven headed skill lists into an accessible tab set: a tablist of
+// buttons built from the existing headings (textContent only), roving
+// tabindex, Arrow/Home/End keys, and a sliding indicator. Without JS the
+// headed lists simply stay visible.
+function setupSkillTabs() {
+  const wrap = document.querySelector("[data-skill-tabs]");
+  if (!wrap) return;
+  const panels = [...wrap.querySelectorAll("[data-skill-panel]")];
+  const headings = panels.map((panel) => panel.querySelector(".skill-heading"));
+  if (panels.length < 2 || headings.some((h) => !h || !h.textContent?.trim())) return;
+
+  const tablist = document.createElement("div");
+  tablist.className = "skill-tablist";
+  tablist.setAttribute("role", "tablist");
+  tablist.setAttribute("aria-label", "Skill groups");
+
+  const tabs = panels.map((panel, i) => {
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.className = "skill-tab";
+    tab.id = `${panel.id}-tab`;
+    tab.textContent = headings[i].textContent.trim();
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panel.id);
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", tab.id);
+    panel.tabIndex = 0;
+    tablist.append(tab);
+    return tab;
+  });
+
+  const indicator = document.createElement("span");
+  indicator.className = "tab-indicator";
+  indicator.setAttribute("aria-hidden", "true");
+  tablist.append(indicator);
+
+  let current = 0;
+
+  // The indicator is a 1px bar moved and stretched with transform only.
+  function moveIndicator() {
+    const tab = tabs[current];
+    indicator.style.setProperty("--ind-x", `${tab.offsetLeft}px`);
+    indicator.style.setProperty("--ind-y", `${tab.offsetTop + tab.offsetHeight}px`);
+    indicator.style.setProperty("--ind-w", String(tab.offsetWidth));
+  }
+
+  function select(index, moveFocus) {
+    current = index;
+    tabs.forEach((tab, i) => {
+      const selected = i === index;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[i].hidden = !selected;
+    });
+    moveIndicator();
+    if (moveFocus) tabs[index].focus();
+  }
+
+  tablist.addEventListener("click", (e) => {
+    const tab = e.target instanceof Element ? e.target.closest('[role="tab"]') : null;
+    const index = tabs.indexOf(tab);
+    if (index >= 0) select(index, false);
+  });
+
+  tablist.addEventListener("keydown", (e) => {
+    const from = tabs.indexOf(document.activeElement);
+    if (from < 0) return;
+    const last = tabs.length - 1;
+    const next = {
+      ArrowRight: from === last ? 0 : from + 1,
+      ArrowLeft: from === 0 ? last : from - 1,
+      Home: 0,
+      End: last,
+    }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    select(next, true);
+  });
+
+  wrap.prepend(tablist);
+  wrap.classList.add("is-tabbed");
+  select(0, false);
+
+  // Tabs wrap onto more rows as the width changes (or when the web font
+  // loads), so the indicator is re-measured whenever any tab resizes.
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(moveIndicator);
+    ro.observe(tablist);
+    for (const tab of tabs) ro.observe(tab);
+  }
+  // Enable the slide only after the first placement, so it doesn't fly in.
+  requestAnimationFrame(() => indicator.classList.add("is-ready"));
 }
 
 /* ---------- Chat ---------- */
@@ -482,5 +691,7 @@ function setupChat() {
 }
 
 setupNav();
+setupSkillTabs();
 setupReveal();
+setupHero();
 setupChat();
