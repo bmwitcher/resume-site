@@ -11,6 +11,6 @@
     "audit": "npm audit --omit=dev && npm audit signatures"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "1.10.0"
+    "@anthropic-ai/sdk": "1.16.0"
   }
 }
